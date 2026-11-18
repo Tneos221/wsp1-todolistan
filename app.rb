@@ -13,8 +13,31 @@ class App < Sinatra::Base
       return @db
     end
 
-    get '/' do        
-        erb(:'todos/index')
-    end
+   get '/' do
+    redirect '/todos'
+  end
 
+  get '/todos' do
+    db = SQLite3::Database.new("db/sqlite.db")
+    db.results_as_hash = true
+    @todos = db.execute("SELECT * FROM todos")
+    
+    ap @todos
+    
+    erb :"todos/index"
+  end
+
+  get '/todos/:id' do
+    id = params[:id]
+    db = SQLite3::Database.new("db/sqlite.db")
+    db.results_as_hash = true
+    @todo = db.execute("SELECT * FROM todos WHERE id = ?", id).first
+
+    ap @todo
+
+    erb :"todos/show"
+  end
+  
 end
+
+
