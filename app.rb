@@ -1,3 +1,4 @@
+
 require 'debug'
 require "awesome_print"
 
@@ -27,6 +28,24 @@ class App < Sinatra::Base
     erb :"todos/index"
   end
 
+  get '/todos/new' do
+    erb :"todos/new"
+  end
+
+  post '/todos' do
+  name = params[:title]
+  description = params[:description]
+
+  db = SQLite3::Database.new("db/sqlite.db")
+
+  db.execute(
+  "INSERT INTO todos (name, description) VALUES (?, ?)",
+  [name, description]
+  )
+  redirect '/todos'
+  end
+
+  
   get '/todos/:id' do
     id = params[:id]
     db = SQLite3::Database.new("db/sqlite.db")
