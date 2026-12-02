@@ -5,9 +5,7 @@
 <ul>
   <% @todos.each do |todo| %>
     <li>
-      <a href="/todos/<%= todo["id"] %>">
-        <%= todo["name"] || todo["title"] %>
-      </a>
+      <a href="/todos/<%= todo["id"] %>"><%= todo["name"] || todo["title"] %></a>
       -
       <%= todo["description"] %>
 

@@ -1,0 +1,19 @@
+<h2> Andrä </h2>
+
+<form method="post" action="/todos/<%= @todos["id"] %>">
+
+  <input
+    name="name"
+    value="<%= @todos["name"] %>"
+    placeholder="Namn"
+    >
+
+  <input
+    name="description"
+    value="<%= @todos["description"] %>"
+    placeholder="Beskrivning"
+    >
+
+  <button>Spara ändringar</button>
+
+</form>
